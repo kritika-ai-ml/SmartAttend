@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartAttend AI | Attendance System</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+
+    <header>
+        <div class="brand">
+            <div class="logo">SA</div>
+            <div>
+                <h2>SmartAttend AI</h2>
+                <p>Smart Attendance Management</p>
+            </div>
+        </div>
+        <span class="status"><span class="dot"></span> System Online</span>
+    </header>
+
+    <main>
+        <section id="teacherPage">
+            <div class="welcome">
+                <div>
+                    <h1>Teacher Dashboard</h1>
+                    <p>Manage your classroom attendance easily.</p>
+                </div>
+                <div class="date" id="todayDate"></div>
+            </div>
+
+            <div class="stats">
+                <div class="stat-card">
+                    <p>Total Students</p>
+                    <h2 id="totalStudents">0</h2>
+                </div>
+                <div class="stat-card">
+                    <p>Present Today</p>
+                    <h2 id="presentStudents">0</h2>
+                </div>
+                <div class="stat-card">
+                    <p>Attendance</p>
+                    <h2 id="percentage">0%</h2>
+                </div>
+            </div>
+
+            <div class="content-grid">
+                <div class="panel qr-panel">
+                    <h2>Generate Attendance QR</h2>
+                    <p class="muted">Students can scan this code to mark attendance.</p>
+
+                    <div class="input-group">
+                        <label>Subject Name</label>
+                        <input type="text" id="subject" placeholder="e.g. Artificial Intelligence">
+                    </div>
+
+                    <button id="startBtn" onclick="startSession()">Start Attendance Session</button>
+                    <button id="stopBtn" class="stop-btn" onclick="stopSession()" disabled>Stop Session</button>
+
+                    <div id="qrArea">
+                        <div id="qrcode"></div>
+                        <p id="qrStatus">Start a session to generate QR code.</p>
+                        <p id="timer"></p>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h2>Student Attendance</h2>
+                    <p class="muted">Students marked present in this session.</p>
+
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Roll Number</th>
+                                    <th>Time</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="attendanceList">
+                                <tr>
+                                    <td colspan="4" class="empty">No attendance records yet.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="studentPage" class="student-page hidden">
+            <div class="student-card">
+                <div class="logo">SA</div>
+                <h1>Student Attendance</h1>
+                <p>Enter your details to mark your attendance.</p>
+
+                <div class="session-info">
+                    <span>Subject</span>
+                    <strong id="studentSubject">Attendance Session</strong>
+                </div>
+
+                <form id="attendanceForm">
+                    <label for="studentName">Full Name</label>
+                    <input type="text" id="studentName" placeholder="Enter your name" required>
+
+                    <label for="rollNumber">University Roll Number</label>
+                    <input type="text" id="rollNumber" placeholder="Enter your roll number" required>
+
+                    <button type="submit" id="submitBtn">Mark My Attendance</button>
+                </form>
+
+                <div id="message"></div>
+                <p class="small-text">SmartAttend AI | Smart Classroom</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 SmartAttend AI | Intelligent Attendance Management System</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
