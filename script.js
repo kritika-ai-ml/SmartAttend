@@ -1,5 +1,5 @@
 
-const QR_INTERVAL = 15;
+const QR_INTERVAL = 120;
 let sessionActive = false;
 let currentToken = "";
 let currentExpiry = 0;
